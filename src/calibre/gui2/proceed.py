@@ -64,7 +64,7 @@ class Question(NamedTuple):
     icon: QIcon | None
     log_viewer_unique_name: str | None
     auto_hide_after: int
-
+    auto_hide_is_accept: bool
 
 class Icon(QWidget):
     @pyqtProperty(float)
@@ -343,7 +343,10 @@ class ProceedQuestion(QWidget):
     def auto_hide(self) -> None:
         self.auto_hide_timer = None
         if not sip.isdeleted(self) and self.isVisible():
-            self.reject()
+            if self.questions and self.questions[0].auto_hide_is_accept:
+                self.accept()
+            else:
+                self.reject()
 
     def start_show_animation(self) -> None:
         if self.rendered_pixmap is not None:
@@ -434,6 +437,7 @@ class ProceedQuestion(QWidget):
         show_ok=False,
         icon=None,
         log_viewer_unique_name=None,
+        auto_hide_is_accept=False,
         **kw,
     ):
         """
@@ -461,6 +465,7 @@ class ProceedQuestion(QWidget):
                              checkbox as arguments.
         :param checkbox_checked: If True the checkbox is checked by default.
         :param auto_hide_after: Number of seconds to automatically cancel this question after. Zero or less for no auto hide.
+        :param auto_hide_is_accept: If True, auto_hide will call accept() instead of reject().
         :param action_callback: If not None, an extra button is added, which
                                 when clicked will cause action_callback to be called
                                 instead of callback. action_callback is called in
@@ -495,6 +500,7 @@ class ProceedQuestion(QWidget):
             icon,
             log_viewer_unique_name,
             auto_hide_after,
+            auto_hide_is_accept
         )
         self.questions.append(question)
         self.show_question()

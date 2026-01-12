@@ -353,6 +353,8 @@ class EditMetadataAction(InterfaceActionWithLibraryDrop):
             action_callback=review_apply,
             action_label=_('Revie&w downloaded metadata'),
             action_icon=QIcon.ic('auto_author_sort.png'),
+            auto_hide_after=tweaks['metadata_download_auto_apply_timeout'],
+            auto_hide_is_accept=True
         )
 
     def apply_downloaded_metadata(self, review, payload, *args) -> None:
