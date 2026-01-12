@@ -43,8 +43,7 @@ Question = namedtuple('Question', 'payload callback cancel_callback '
         'title msg html_log log_viewer_title log_is_file det_msg '
         'show_copy_button checkbox_msg checkbox_checked action_callback '
         'action_label action_icon focus_action show_det show_ok icon '
-        'log_viewer_unique_name auto_hide_after')
-
+        'log_viewer_unique_name auto_hide_after auto_hide_is_accept')
 
 class Icon(QWidget):
 
@@ -299,7 +298,10 @@ class ProceedQuestion(QWidget):
     def auto_hide(self):
         self.auto_hide_timer = None
         if not sip.isdeleted(self) and self.isVisible():
-            self.reject()
+            if self.questions and self.questions[0].auto_hide_is_accept:
+                self.accept()
+            else:
+                self.reject()
 
     def start_show_animation(self):
         if self.rendered_pixmap is not None:
@@ -360,7 +362,7 @@ class ProceedQuestion(QWidget):
         log_is_file=False, checkbox_msg=None, checkbox_checked=False, auto_hide_after=0,
         action_callback=None, action_label=None, action_icon=None, focus_action=False,
         show_det=False, show_ok=False, icon=None, log_viewer_unique_name=None,
-        **kw
+        auto_hide_is_accept=False, **kw
     ):
         '''
         A non modal popup that notifies the user that a background task has
@@ -387,6 +389,7 @@ class ProceedQuestion(QWidget):
                              checkbox as arguments.
         :param checkbox_checked: If True the checkbox is checked by default.
         :param auto_hide_after: Number of seconds to automatically cancel this question after. Zero or less for no auto hide.
+        :param auto_hide_is_accept: If True, auto_hide will call accept() instead of reject().
         :param action_callback: If not None, an extra button is added, which
                                 when clicked will cause action_callback to be called
                                 instead of callback. action_callback is called in
@@ -403,7 +406,8 @@ class ProceedQuestion(QWidget):
             payload, callback, cancel_callback, title, msg, html_log,
             log_viewer_title, log_is_file, det_msg, show_copy_button,
             checkbox_msg, checkbox_checked, action_callback, action_label,
-            action_icon, focus_action, show_det, show_ok, icon, log_viewer_unique_name, auto_hide_after)
+            action_icon, focus_action, show_det, show_ok, icon, log_viewer_unique_name,
+            auto_hide_after, auto_hide_is_accept)
         self.questions.append(question)
         self.show_question()
 
