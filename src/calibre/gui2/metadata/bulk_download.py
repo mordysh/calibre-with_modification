@@ -89,6 +89,9 @@ class ConfirmDialog(QDialog):
                 QDialogButtonBox.ButtonRole.AcceptRole)
         b.clicked.connect(self.only_metadata)
         b.setIcon(QIcon.ic('edit_input.png'))
+        b.setDefault(True)
+        b.setAutoDefault(True)
+        db = b
         b = self.bb.addButton(_('Download only &covers'),
                 QDialogButtonBox.ButtonRole.AcceptRole)
         b.clicked.connect(self.only_covers)
@@ -100,12 +103,10 @@ class ConfirmDialog(QDialog):
         b = self.bb.addButton(_('Download &both'),
                 QDialogButtonBox.ButtonRole.AcceptRole)
         b.clicked.connect(self.accept)
-        b.setDefault(True)
-        b.setAutoDefault(True)
         b.setIcon(QIcon.ic('ok.png'))
 
         self.resize(self.sizeHint())
-        b.setFocus(Qt.FocusReason.OtherFocusReason)
+        db.setFocus(Qt.FocusReason.OtherFocusReason)
 
     def only_metadata(self):
         self.covers = False
