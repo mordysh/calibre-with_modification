@@ -624,3 +624,7 @@ qt_webengine_uses_gpu = False
 # The number of seconds to wait before automatically applying downloaded metadata
 # when the download is complete. Set to zero to disable automatic applying.
 metadata_download_auto_apply_timeout = 5
+
+#: The number of seconds to wait before automatically hiding the metadata download failed notification
+# Set to zero to disable automatic hiding.
+metadata_download_fail_auto_hide_timeout = 5

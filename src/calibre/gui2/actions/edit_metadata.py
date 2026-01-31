@@ -261,10 +261,16 @@ class EditMetadataAction(InterfaceActionWithLibraryDrop):
         if all_failed:
             num = len(failed_ids | failed_covers)
             self.cleanup_bulk_download(tdir)
-            return error_dialog(self.gui, _('Download failed'), ngettext(
+            return self.gui.proceed_question(
+                lambda p: None, None, None, _('Download log'),
+                _('Download failed'),
+                ngettext(
                 'Failed to download metadata or cover for the selected book.',
                 'Failed to download metadata or covers for any of the {} books.', num
-            ).format(num), det_msg=det_msg, show=True)
+                ).format(num),
+                det_msg=det_msg, show_ok=True, icon='dialog_error.png',
+                auto_hide_after=tweaks['metadata_download_fail_auto_hide_timeout'],
+                cancel_callback=lambda p: None)
 
         self.gui.status_bar.show_message(_('Metadata download completed'), 3000)
 
