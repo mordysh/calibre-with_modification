@@ -4,6 +4,7 @@ import glob
 import os
 from typing import IO, TYPE_CHECKING
 
+from calibre.ai.agy import AgyAI
 from calibre.ai.anthropic import AnthropicAI
 from calibre.ai.google import GoogleAI
 from calibre.ai.grok import GrokAI
@@ -2143,7 +2144,7 @@ plugins += [
 
 # }}}
 
-plugins.extend((OpenRouterAI, GoogleAI, AnthropicAI, OllamaAI, LMStudioAI, OpenAI, OpenAICompatible, GrokAI, VeniceAI))
+plugins.extend((AgyAI, OpenRouterAI, GoogleAI, AnthropicAI, OllamaAI, LMStudioAI, OpenAI, OpenAICompatible, GrokAI, VeniceAI))
 
 if __name__ == '__main__':
     # Test load speed
